@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Themed — тёмная тема для сайтов
 // @namespace    https://github.com/Scworch/Themed
-// @version      1.0.1
+// @version      1.0.2
 // @description  Включает графитовую тёмную тему для FunPay и выбранных сайтов.
 // @author       Scworch
 // @match        *://*/*
@@ -25,12 +25,12 @@
     const styles = `
         html[data-themed-enabled="true"] {
             color-scheme: dark;
-            --themed-bg: #202020;
-            --themed-surface: #292929;
-            --themed-raised: #333333;
+            --themed-bg: #1b1b1b;
+            --themed-surface: #242424;
+            --themed-raised: #2c2c2c;
             --themed-text: #e6e6e6;
             --themed-muted: #b8b8b8;
-            --themed-border: #454545;
+            --themed-border: #3a3a3a;
             --themed-link: #8ab4f8;
             --themed-accent: #4384d0;
         }
@@ -272,6 +272,7 @@
         html[data-themed-enabled="true"] .chat-promo,
         html[data-themed-enabled="true"] .chat-img,
         html[data-themed-enabled="true"] .chat-message-list-date .inside,
+        html[data-themed-enabled="true"] .attachments-item,
         html[data-themed-enabled="true"] .review-item-answer,
         html[data-themed-enabled="true"] .review-compiled-reply,
         html[data-themed-enabled="true"] .review-compiled-review,
@@ -362,9 +363,9 @@
             'width:44px',
             'height:44px',
             'padding:0',
-            'border:1px solid #454b55',
+            'border:1px solid #3a3a3a',
             'border-radius:50%',
-            'background:#292929',
+            'background:#242424',
             'color:#e6e6e6',
             'box-shadow:0 4px 16px #0006',
             'font:20px/1 system-ui,sans-serif',

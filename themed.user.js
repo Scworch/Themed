@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         Themed — тёмная тема для сайтов
 // @namespace    https://github.com/Scworch/Themed
-// @version      1.0.0
-// @description  Включает мягкую тёмную тему для FunPay и выбранных сайтов.
+// @version      1.0.1
+// @description  Включает графитовую тёмную тему для FunPay и выбранных сайтов.
 // @author       Scworch
 // @match        *://*/*
 // @updateURL    https://raw.githubusercontent.com/Scworch/Themed/main/themed.user.js
@@ -25,14 +25,18 @@
     const styles = `
         html[data-themed-enabled="true"] {
             color-scheme: dark;
-            --themed-bg: #1b1d21;
-            --themed-surface: #22252a;
-            --themed-raised: #292d33;
-            --themed-text: #e5e7eb;
-            --themed-muted: #a4abb6;
-            --themed-border: #393e47;
+            --themed-bg: #202020;
+            --themed-surface: #292929;
+            --themed-raised: #333333;
+            --themed-text: #e6e6e6;
+            --themed-muted: #b8b8b8;
+            --themed-border: #454545;
             --themed-link: #8ab4f8;
             --themed-accent: #4384d0;
+        }
+
+        html[data-themed-enabled="true"] {
+            background-color: var(--themed-bg) !important;
         }
 
         html[data-themed-enabled="true"] body {
@@ -90,6 +94,27 @@
             color: var(--themed-text) !important;
         }
 
+        html[data-themed-enabled="true"] header,
+        html[data-themed-enabled="true"] #header,
+        html[data-themed-enabled="true"] .navbar,
+        html[data-themed-enabled="true"] .wrapper-footer,
+        html[data-themed-enabled="true"] .footer-block {
+            color: var(--themed-text) !important;
+            background-color: var(--themed-bg) !important;
+            border-color: var(--themed-border) !important;
+        }
+
+        html[data-themed-enabled="true"] #footer {
+            background-color: var(--themed-surface) !important;
+            border-color: var(--themed-border) !important;
+        }
+
+        html[data-themed-enabled="true"] .bg-light-color #header,
+        html[data-themed-enabled="true"] .bg-light-color .wrapper-footer {
+            color: var(--themed-text) !important;
+            background-color: var(--themed-bg) !important;
+        }
+
         html[data-themed-enabled="true"] .navbar-default,
         html[data-themed-enabled="true"] .navbar-default .navbar-collapse,
         html[data-themed-enabled="true"] .navbar-default .navbar-form,
@@ -99,7 +124,9 @@
         html[data-themed-enabled="true"] .panel-heading,
         html[data-themed-enabled="true"] .panel-footer,
         html[data-themed-enabled="true"] .well,
-        html[data-themed-enabled="true"] .list-group-item {
+        html[data-themed-enabled="true"] .list-group-item,
+        html[data-themed-enabled="true"] .content-with-cd-wide,
+        html[data-themed-enabled="true"] .offer {
             color: var(--themed-text) !important;
             background-color: var(--themed-surface) !important;
             border-color: var(--themed-border) !important;
@@ -119,6 +146,27 @@
             background-color: var(--themed-raised) !important;
         }
 
+        html[data-themed-enabled="true"] .nav-tabs {
+            border-color: var(--themed-border) !important;
+        }
+
+        html[data-themed-enabled="true"] .nav-tabs > li > a,
+        html[data-themed-enabled="true"] .nav-tabs > li > a:hover,
+        html[data-themed-enabled="true"] .nav-tabs > li > a:focus {
+            color: var(--themed-muted) !important;
+            background-color: transparent !important;
+            border-color: transparent !important;
+        }
+
+        html[data-themed-enabled="true"] .nav-tabs > li.active > a,
+        html[data-themed-enabled="true"] .nav-tabs > li.active > a:hover,
+        html[data-themed-enabled="true"] .nav-tabs > li.active > a:focus {
+            color: var(--themed-text) !important;
+            background-color: var(--themed-surface) !important;
+            border-color: var(--themed-border) !important;
+            border-bottom-color: var(--themed-surface) !important;
+        }
+
         html[data-themed-enabled="true"] .promo-games,
         html[data-themed-enabled="true"] .promo-game-list,
         html[data-themed-enabled="true"] .content-lots,
@@ -136,7 +184,9 @@
         html[data-themed-enabled="true"] .tc-header,
         html[data-themed-enabled="true"] .tc-item,
         html[data-themed-enabled="true"] .counter-item,
-        html[data-themed-enabled="true"] .counter-item:not(.active) {
+        html[data-themed-enabled="true"] .counter-item:not(.active),
+        html[data-themed-enabled="true"] .form-control-box,
+        html[data-themed-enabled="true"] .cd .spacer {
             color: var(--themed-text) !important;
             background-color: var(--themed-surface) !important;
             border-color: var(--themed-border) !important;
@@ -167,7 +217,11 @@
         html[data-themed-enabled="true"] .form-control:focus,
         html[data-themed-enabled="true"] .btn-default,
         html[data-themed-enabled="true"] .btn-default:hover,
-        html[data-themed-enabled="true"] .btn-default:focus {
+        html[data-themed-enabled="true"] .btn-default:focus,
+        html[data-themed-enabled="true"] .btn-gray,
+        html[data-themed-enabled="true"] .btn-gray:hover,
+        html[data-themed-enabled="true"] .btn-gray:focus,
+        html[data-themed-enabled="true"] .form-control-box {
             color: var(--themed-text) !important;
             background-color: var(--themed-raised) !important;
             border-color: var(--themed-border) !important;
@@ -204,6 +258,54 @@
             color: var(--themed-text) !important;
             background-color: var(--themed-raised) !important;
             border-color: var(--themed-border) !important;
+        }
+
+        html[data-themed-enabled="true"] .chat,
+        html[data-themed-enabled="true"] .chat-contacts,
+        html[data-themed-enabled="true"] .chat-detail,
+        html[data-themed-enabled="true"] .chat-message-container,
+        html[data-themed-enabled="true"] .chat-message-list,
+        html[data-themed-enabled="true"] .chat-empty,
+        html[data-themed-enabled="true"] .chat-header,
+        html[data-themed-enabled="true"] .chat-form,
+        html[data-themed-enabled="true"] .chat-panel-mobile,
+        html[data-themed-enabled="true"] .chat-promo,
+        html[data-themed-enabled="true"] .chat-img,
+        html[data-themed-enabled="true"] .chat-message-list-date .inside,
+        html[data-themed-enabled="true"] .review-item-answer,
+        html[data-themed-enabled="true"] .review-compiled-reply,
+        html[data-themed-enabled="true"] .review-compiled-review,
+        html[data-themed-enabled="true"] .social-login-item {
+            color: var(--themed-text) !important;
+            background-color: var(--themed-surface) !important;
+            border-color: var(--themed-border) !important;
+        }
+
+        html[data-themed-enabled="true"] .chat-message-list-date,
+        html[data-themed-enabled="true"] .chat-msg-date,
+        html[data-themed-enabled="true"] .chat-msg-meta,
+        html[data-themed-enabled="true"] .chat-not-selected-info {
+            color: var(--themed-muted) !important;
+        }
+
+        html[data-themed-enabled="true"] .chat-message-list-date::before {
+            background-color: var(--themed-border) !important;
+        }
+
+        html[data-themed-enabled="true"] .custom-scroll::-webkit-scrollbar,
+        html[data-themed-enabled="true"] .chat-message-list::-webkit-scrollbar,
+        html[data-themed-enabled="true"] .chat-empty::-webkit-scrollbar,
+        html[data-themed-enabled="true"] .chat-form-input .form-control::-webkit-scrollbar,
+        html[data-themed-enabled="true"] .chat-form-input .hiddendiv::-webkit-scrollbar {
+            background-color: var(--themed-bg) !important;
+        }
+
+        html[data-themed-enabled="true"] .custom-scroll::-webkit-scrollbar-thumb,
+        html[data-themed-enabled="true"] .chat-message-list::-webkit-scrollbar-thumb,
+        html[data-themed-enabled="true"] .chat-empty::-webkit-scrollbar-thumb,
+        html[data-themed-enabled="true"] .chat-form-input .form-control::-webkit-scrollbar-thumb,
+        html[data-themed-enabled="true"] .chat-form-input .hiddendiv::-webkit-scrollbar-thumb {
+            background-color: #5a5a5a !important;
         }
 
         html[data-themed-enabled="true"] [class*="cookie"] {
@@ -262,8 +364,8 @@
             'padding:0',
             'border:1px solid #454b55',
             'border-radius:50%',
-            'background:#292d33',
-            'color:#e5e7eb',
+            'background:#292929',
+            'color:#e6e6e6',
             'box-shadow:0 4px 16px #0006',
             'font:20px/1 system-ui,sans-serif',
             'cursor:pointer'
